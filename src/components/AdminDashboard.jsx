@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   Home, 
   Users, 
@@ -31,13 +31,17 @@ import {
   PowerOff,
   Bell,
   User,
-  LogOut
+  LogOut,
+  Image,
+  CreditCard,
+  X
 } from 'lucide-react';
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState('overview');
   const [searchTerm, setSearchTerm] = useState('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [activeModal, setActiveModal] = useState(null);
 
   // Mock data for demonstration
   const stats = {
@@ -58,44 +62,11 @@ const AdminDashboard = () => {
     { id: 4, type: 'apartment', action: 'New apartment created', apartment: 'Sunset Complex', time: '15 minutes ago' },
   ];
 
-  const users = [
-    { id: 1, name: 'John Doe', email: 'john@example.com', role: 'customer', apartment: 'Sunset Complex #101', status: 'active', joinDate: '2024-01-15' },
-    { id: 2, name: 'Sarah Wilson', email: 'sarah@example.com', role: 'moderator', apartment: 'Green Valley #205', status: 'active', joinDate: '2024-02-03' },
-    { id: 3, name: 'Mike Johnson', email: 'mike@example.com', role: 'customer', apartment: 'City Heights #302', status: 'inactive', joinDate: '2024-03-10' },
-    { id: 4, name: 'Emma Davis', email: 'emma@example.com', role: 'customer', apartment: 'Sunset Complex #203', status: 'active', joinDate: '2024-03-22' },
-    { id: 5, name: 'Alex Thompson', email: 'alex@example.com', role: 'admin', apartment: 'Admin Access', status: 'active', joinDate: '2024-01-01' },
-  ];
-
-  const apartments = [
-    { id: 1, name: 'Sunset Complex', creator: 'John Doe', rooms: 24, devices: 156, users: 8, status: 'active', created: '2024-01-10' },
-    { id: 2, name: 'Green Valley', creator: 'Sarah Wilson', rooms: 18, devices: 98, users: 6, status: 'active', created: '2024-02-15' },
-    { id: 3, name: 'City Heights', creator: 'Mike Johnson', rooms: 32, devices: 210, users: 12, status: 'maintenance', created: '2024-03-05' },
-    { id: 4, name: 'Ocean View', creator: 'Emma Davis', rooms: 16, devices: 87, users: 5, status: 'active', created: '2024-03-20' },
-    { id: 5, name: 'Mountain Lodge', creator: 'Alex Thompson', rooms: 28, devices: 145, users: 9, status: 'active', created: '2024-04-01' },
-  ];
-
-  const rooms = [
-    { id: 1, name: 'Living Room', type: 'living', apartment: 'Sunset Complex', devices: 8, hasPassword: false, users: 3, creator: 'John Doe' },
-    { id: 2, name: 'Master Bedroom', type: 'bedroom', apartment: 'Green Valley', devices: 6, hasPassword: true, users: 2, creator: 'Sarah Wilson' },
-    { id: 3, name: 'Kitchen', type: 'kitchen', apartment: 'City Heights', devices: 12, hasPassword: false, users: 4, creator: 'Mike Johnson' },
-    { id: 4, name: 'Home Office', type: 'office', apartment: 'Ocean View', devices: 5, hasPassword: true, users: 1, creator: 'Emma Davis' },
-    { id: 5, name: 'Guest Room', type: 'bedroom', apartment: 'Mountain Lodge', devices: 4, hasPassword: false, users: 2, creator: 'Alex Thompson' },
-  ];
-
-  const devices = [
-    { id: 1, name: 'Living Room Light', type: 'Smart Light', status: 'online', room: 'Living Room', activated: true, capabilities: ['brightness', 'color'] },
-    { id: 2, name: 'Bedroom Fan', type: 'Smart Fan', status: 'offline', room: 'Bedroom', activated: true, capabilities: ['speed'] },
-    { id: 3, name: 'Kitchen Thermostat', type: 'Thermostat', status: 'online', room: 'Kitchen', activated: true, capabilities: ['temperature'] },
-    { id: 4, name: 'Garage Door', type: 'Smart Lock', status: 'online', room: 'Garage', activated: true, capabilities: ['lock'] },
-    { id: 5, name: 'Bathroom Heater', type: 'Smart Heater', status: 'offline', room: 'Bathroom', activated: false, capabilities: ['temperature'] },
-  ];
-
-  const tasks = [
-    { id: 1, title: 'Turn off all lights', status: 'completed', device: 'Living Room Light', scheduledTime: '2 hours ago', type: 'One-time', creator: 'John Doe' },
-    { id: 2, title: 'Morning routine', status: 'pending', device: 'Multiple devices', scheduledTime: '6:00 AM', type: 'Daily', creator: 'Sarah Wilson' },
-    { id: 3, title: 'Lock all doors', status: 'overdue', device: 'Front Door Lock', scheduledTime: '10:00 PM', type: 'Daily', creator: 'Mike Johnson' },
-    { id: 4, title: 'Adjust thermostat', status: 'completed', device: 'Main Thermostat', scheduledTime: '1 hour ago', type: 'Scheduled', creator: 'Emma Davis' },
-    { id: 5, title: 'Security check', status: 'pending', device: 'Security System', scheduledTime: '11:00 PM', type: 'Daily', creator: 'Alex Thompson' },
+  const settingsWindows = [
+    { id: 'images', title: 'Image Management', icon: Image, description: 'Manage system images and media' },
+    { id: 'subscriptions', title: 'Subscription Plans', icon: CreditCard, description: 'Manage subscription tiers and pricing' },
+    { id: 'placeholder1', title: 'Feature One', icon: Settings, description: 'Placeholder for future feature' },
+    { id: 'placeholder2', title: 'Feature Two', icon: Shield, description: 'Placeholder for future feature' },
   ];
 
   const sidebarItems = [
@@ -177,6 +148,46 @@ const AdminDashboard = () => {
         }`}>
           {status}
         </span>
+      </div>
+    </div>
+  );
+
+  const SettingsWindow = ({ id, title, icon: Icon, description, onClick }) => (
+    <button
+      onClick={onClick}
+      className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg hover:border-blue-200 transition-all cursor-pointer group"
+    >
+      <div className="flex items-start justify-between mb-4">
+        <div className="p-3 rounded-lg bg-blue-50 group-hover:bg-blue-100 transition-colors">
+          <Icon className="w-6 h-6 text-blue-600" />
+        </div>
+        <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+      </div>
+      <h3 className="text-lg font-semibold text-gray-900 text-left">{title}</h3>
+      <p className="text-sm text-gray-500 text-left mt-2">{description}</p>
+    </button>
+  );
+
+  const Modal = ({ title, onClose }) => (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white rounded-xl shadow-lg max-w-md w-full mx-4">
+        <div className="flex items-center justify-between p-6 border-b border-gray-200">
+          <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
+          <button
+            onClick={onClose}
+            className="p-1 hover:bg-gray-100 rounded-lg transition-colors"
+          >
+            <X className="w-5 h-5 text-gray-500" />
+          </button>
+        </div>
+        <div className="p-6">
+          <p className="text-gray-600 text-center">
+            This component will be managed in a different module.
+          </p>
+          <p className="text-sm text-gray-500 text-center mt-4">
+            Feature ID: <span className="font-mono text-gray-700">{activeModal}</span>
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -351,6 +362,29 @@ const AdminDashboard = () => {
           </div>
         );
 
+      case 'settings':
+        return (
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">Settings</h2>
+              <p className="text-gray-600 mt-1">Manage system configuration and preferences</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {settingsWindows.map((window) => (
+                <SettingsWindow
+                  key={window.id}
+                  id={window.id}
+                  title={window.title}
+                  icon={window.icon}
+                  description={window.description}
+                  onClick={() => setActiveModal(window.id)}
+                />
+              ))}
+            </div>
+          </div>
+        );
+      
       default:
         return (
           <div className="flex items-center justify-center h-64">
@@ -456,6 +490,14 @@ const AdminDashboard = () => {
           {renderContent()}
         </main>
       </div>
+
+      {/* Modal */}
+      {activeModal && (
+        <Modal
+          title={settingsWindows.find(w => w.id === activeModal)?.title}
+          onClose={() => setActiveModal(null)}
+        />
+      )}
     </div>
   );
 };

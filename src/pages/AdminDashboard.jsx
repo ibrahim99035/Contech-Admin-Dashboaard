@@ -20,6 +20,7 @@ import TasksContent from '../components/admin/TasksContent';
 import ApartmentsContent from '../components/admin/ApartmentsContent';
 import UsersContent from '../components/admin/UsersContent';
 import RoomsContent from '../components/admin/RoomsContent';
+import SettingsContent  from '../components/admin/SettingsContent'
 
 const AdminDashboard = ({ darkMode, setDarkMode }) => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -172,6 +173,12 @@ const AdminDashboard = ({ darkMode, setDarkMode }) => {
             fullAnalytics={fullAnalytics}
           />
         );
+      
+      case 'settings':
+        return (
+          <SettingsContent />
+        );
+
       default:
         return (
           <div className="flex items-center justify-center h-64 bg-white dark:bg-gray-900 transition-colors">

@@ -40,10 +40,6 @@ const RoomsContent = ({ stats, searchTerm, setSearchTerm }) => {
           <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Room Management</h2>
           <p className="text-gray-600 dark:text-gray-400">Manage rooms and their device configurations</p>
         </div>
-        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center space-x-2">
-          <Plus className="w-4 h-4" />
-          <span>Add Room</span>
-        </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">

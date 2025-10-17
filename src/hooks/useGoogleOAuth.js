@@ -1,4 +1,3 @@
-// src/hooks/useGoogleOAuth.js - Fixed version that sends ID token
 import { useCallback } from 'react';
 
 const useGoogleOAuth = () => {
